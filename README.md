@@ -49,7 +49,7 @@ Then:
    npm test
 ```
 
-   All tests should pass.
+  All tests should pass. Expected: 10 tests pass.
 
 Optional: `npm run check` checks your setup by calling the Toolshop API and printing `PASS`.
 

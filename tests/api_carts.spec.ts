@@ -3,11 +3,12 @@ const API= 'https://api.practicesoftwaretesting.com';
 test.describe('Cart API', () => {
 let cartId: string | undefined;
 test.afterEach(async ({ request }) => {
-    if (cartId) {
-      await request.delete(`${API}/carts/${cartId}`);
-      cartId = undefined;
-    }
-  });
+  if (cartId) {
+    const res = await request.delete(`${API}/carts/${cartId}`);
+    expect([200, 204]).toContain(res.status());
+    cartId = undefined;
+  }
+});
 test ('creating a cart and adding a product returns the expected responses',async({request})=>{
 const createResponse=await request.post(`${API}/carts`);
 expect(createResponse.status()).toBe(201);
@@ -26,6 +27,10 @@ const addResponse = await  request.post(`${API}/carts/${newCart.id}`,{
 expect (addResponse.status()).toBe(200); 
 const addBody = await addResponse.json();
 expect(addBody.result).toBe('item added or updated');
+const cartResponse = await request.get(`${API}/carts/${newCart.id}`);
+expect(cartResponse.status()).toBe(200);
+const cart = await cartResponse.json();
+expect(cart.cart_items[0].product_id).toBe(productId);
 
 
 });

@@ -5,7 +5,8 @@ test.describe('Cart API', () => {
 
   test.afterEach(async ({ request }) => {
     if (cartId) {
-      await request.delete(`${API}/carts/${cartId}`);
+      const res = await request.delete(`${API}/carts/${cartId}`);
+      expect([200, 204]).toContain(res.status());
       cartId = undefined;
     }
   });
